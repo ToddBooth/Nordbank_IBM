@@ -17,6 +17,10 @@ On 31 December 2026, all eight rules workflows returned HTTP 200 on the deployed
 
 A draft containing an unsupported number was withheld. A health assessment that did not match the evidence fell back to rules. When the draft service timed out, I added a separate fallback that discards the incomplete response and shows a labeled policy excerpt without a second paid attempt. The model can search policy but cannot read account history or execute changes.
 
+## How I tested recovery
+
+I replayed the same 1,570 lines locally against the IBM, Oracle, AWS, Azure and Google Cloud implementations. Each made one simulated generation attempt. After a timeout or output limit, all five agreed on the six findings, the quarantined pattern and the three proposals awaiting approval. This comparison checks application behavior under failure. The deployed Granite checks above cover model responses separately.
+
 ## Cloud services and vendors
 
 **Six services across two vendors.** Five IBM services support the demo. Microsoft hosts the portfolio and design.
